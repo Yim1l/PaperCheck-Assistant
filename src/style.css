@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.7 system-ui, sans-serif; color: #20332a; background: #f5f6f1; }
+.layout { display: flex; min-height: 100vh; }
+aside { width: 260px; padding: 12px; background: #f5f5f7; }
+main { flex: 1; padding: 24px; min-width: 0; max-width: 1050px; }
+header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+h1 { font-size: 26px; margin: 0; }
+.mode { background: #deebdf; padding: 2px 8px; border-radius: 5px; }
+button { font: inherit; padding: 4px 10px; border: 1px solid #ccd8cc; border-radius: 6px; background: #fff; }
+button:disabled { opacity: .55; }
+.primary { color: #fff; background: #23513d; }
+textarea, aside input:not([type=checkbox]) { width: 100%; padding: 8px; margin-top: 6px; font: inherit; }
+.rule, .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.rule { justify-content: space-between; }
+.card { border: 1px solid #dce3da; border-radius: 8px; padding: 12px; margin-top: 12px; background: #fff; overflow-wrap: anywhere; }
+.text { white-space: pre-wrap; }
+mark { background: #ffe58a; }
+.issue { background: #f5f5f7; border-radius: 6px; padding: 8px; margin-top: 8px; }
+.err { color: #b3261e; }
+@media (max-width: 680px) {
+  .layout { flex-direction: column; }
+  aside { width: auto; }
+  main { padding: 14px; }
+}
