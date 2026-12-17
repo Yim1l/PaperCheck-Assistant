@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 const cwd = fileURLToPath(new URL('./', import.meta.url))
 const env = { ...process.env, PAPER_MOCK: '1', PORT: process.env.PAPER_API_PORT || '18791' }
 const children = [
-  spawn(process.execPath, ['server/index.mjs'], { cwd, env, stdio: 'inherit' }),
+  spawn(process.execPath, ['server/workspace.mjs'], { cwd, env, stdio: 'inherit' }),
   spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '5191', '--strictPort'],
     { cwd, env, stdio: 'inherit' }),
 ]

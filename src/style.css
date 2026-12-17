@@ -1,24 +1,296 @@
-* { box-sizing: border-box; }
-body { margin: 0; font: 15px/1.7 system-ui, sans-serif; color: #20332a; background: #f5f6f1; }
-.layout { display: flex; min-height: 100vh; }
-aside { width: 260px; padding: 12px; background: #f5f5f7; }
-main { flex: 1; padding: 24px; min-width: 0; max-width: 1050px; }
-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
-h1 { font-size: 26px; margin: 0; }
-.mode { background: #deebdf; padding: 2px 8px; border-radius: 5px; }
-button { font: inherit; padding: 4px 10px; border: 1px solid #ccd8cc; border-radius: 6px; background: #fff; }
-button:disabled { opacity: .55; }
-.primary { color: #fff; background: #23513d; }
-textarea, aside input:not([type=checkbox]) { width: 100%; padding: 8px; margin-top: 6px; font: inherit; }
-.rule, .bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-.rule { justify-content: space-between; }
-.card { border: 1px solid #dce3da; border-radius: 8px; padding: 12px; margin-top: 12px; background: #fff; overflow-wrap: anywhere; }
-.text { white-space: pre-wrap; }
-mark { background: #ffe58a; }
-.issue { background: #f5f5f7; border-radius: 6px; padding: 8px; margin-top: 8px; }
-.err { color: #b3261e; }
-@media (max-width: 680px) {
-  .layout { flex-direction: column; }
-  aside { width: auto; }
-  main { padding: 14px; }
+* {
+  box-sizing: border-box;
 }
+body {
+  margin: 0;
+  background: #f3f5f8;
+  color: #20344a;
+  font:
+    14px/1.7 "Microsoft YaHei",
+    sans-serif;
+}
+header,
+nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 2vw;
+}
+header,
+aside,
+article {
+  background: white;
+  border: 1px solid #e2e7ec;
+}
+b {
+  font-size: 21px;
+  color: #146858;
+}
+header span,
+nav span {
+  margin-right: auto;
+  color: #758293;
+}
+button,
+label,
+summary {
+  cursor: pointer;
+  font: inherit;
+  color: #176856;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 10px;
+  text-align: left;
+}
+button:hover,
+label:hover,
+.active,
+small {
+  background: #e4f4ee;
+  color: #116556;
+}
+small {
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.primary {
+  background: #116856;
+  color: white;
+  padding: 8px 16px;
+}
+button:disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+main {
+  display: grid;
+  grid-template-columns: minmax(185px, 17%) 1fr minmax(310px, 26%);
+  height: calc(100dvh - 74px);
+}
+aside,
+section {
+  overflow: auto;
+  min-width: 0;
+  padding: 18px;
+}
+aside > button {
+  display: block;
+  width: 100%;
+}
+h4,
+p,
+details {
+  color: #617184;
+  font-size: 13px;
+}
+textarea {
+  resize: vertical;
+  width: 100%;
+  font: inherit;
+  padding: 10px;
+  border: 1px solid #cfd8df;
+  border-radius: 8px;
+  color: inherit;
+}
+section {
+  padding: 0 5% 30px;
+}
+nav {
+  padding: 14px 0;
+  position: sticky;
+  top: 0;
+  background: #f3f5f8;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+article {
+  padding: 7%;
+  min-height: 85%;
+  font:
+    17px/2 Georgia,
+    SimSun,
+    serif;
+  overflow-wrap: anywhere;
+}
+.tiptap {
+  outline: none;
+  min-height: 60vh;
+}
+.tiptap p {
+  font: inherit;
+  color: inherit;
+}
+.tiptap p:first-child {
+  font: bold 25px sans-serif;
+}
+.flag,
+.chosen {
+  background: #fff0c5;
+  border-bottom: 2px solid #cd8e18;
+  cursor: pointer;
+}
+.chosen {
+  background: #ffdc7e;
+}
+.card {
+  padding: 15px;
+  border: 1px solid #dfe6ec;
+  border-radius: 10px;
+  margin: 15px 0;
+  overflow-wrap: anywhere;
+}
+.picked {
+  border-color: #16836c;
+}
+.card strong {
+  display: block;
+  color: #ad601b;
+}
+.card button {
+  margin: 7px 0;
+}
+.del {
+  background: #ffe0df;
+  text-decoration: line-through;
+}
+.add {
+  background: #d3f6e5;
+}
+@media (max-width: 850px) {
+  main {
+    display: block;
+  }
+  header {
+    flex-wrap: wrap;
+  }
+  aside,
+  section {
+    overflow: visible;
+  }
+  article {
+    min-height: 300px;
+  }
+}
+.compare {
+  padding: 5%;
+  font:
+    15px/1.8 "Microsoft YaHei",
+    sans-serif;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid #e6eaf0;
+}
+.pair > * {
+  padding: 10px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.pair b {
+  font-size: 15px;
+}
+.stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.stats span {
+  padding: 5px 10px;
+  background: #eaf4f2;
+  color: #176856;
+  border-radius: 5px;
+}
+.filters {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background: #f3f6f8;
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+.filters button {
+  font-size: 13px;
+  padding: 5px 8px;
+}
+.filters .active {
+  background: white;
+  box-shadow: 0 1px 4px #21334918;
+  font-weight: 600;
+}
+header {flex-wrap:wrap;padding-block:8px;min-height:74px}
+.partial {text-align:center;min-width:174px}
+.partial button {border:1px solid #16705c;padding:3px 16px}
+#scope-hint {color:#526579;font-size:12px;line-height:1.6}
+aside a {color:#116856}
+header b {
+  letter-spacing: -0.6px;
+}
+article {
+  border-radius: 5px;
+  box-shadow: 0 5px 18px #18365408;
+}
+aside h4 {
+  letter-spacing: 1px;
+  margin: 16px 0 10px;
+}
+aside h4:not(:first-child) {
+  border-top: 1px solid #e3eaef;
+  padding-top: 22px;
+}
+aside h3 {
+  margin: 6px 0 14px;
+}
+.card.picked {
+  box-shadow: inset 3px 0 #16836c;
+}
+.card strong {
+  font-size: 13px;
+}
+.card > button:first-of-type {
+  display: block;
+  background: #f5f7fa;
+  color: #24405a;
+  width: 100%;
+  padding: 10px 12px;
+}
+.card > button:first-of-type:hover {
+  background: #e8f2f2;
+}
+.tiptap p {
+  margin: 0 0 1.25em;
+}
+nav button.active {
+  font-weight: bold;
+}
+button:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #198275;
+}
+@media (min-width: 851px) {
+  #app {
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  main {
+    height: auto;
+  }
+  header {
+    flex-wrap: wrap;
+  }
+}
+
+.checklist {background:#f0f7fa;padding:14px;border-radius:10px;overflow-wrap:anywhere}
+.checklist details {margin-top:10px;padding-top:8px;border-top:1px solid #d6e4eb}
+.checklist summary {cursor:pointer;font-size:14px;line-height:1.65}
+.checklist b {color:#116579;margin-right:5px}
+.impact {margin-top:14px}
+.impact h4 {margin:0;color:#165567}
+.impact button {max-width:100%;white-space:normal}
+.impact summary:focus-visible {outline:2px solid #198275}
+
+.history .suggestion {margin:8px 0;padding:8px 12px;border-left:3px solid #19806d;background:#edf8f4;color:#13594e;overflow-wrap:anywhere}
+.history .blocked {color:#8b4c0b;font-size:13px}
+.history button {margin:4px 4px 4px 0}
